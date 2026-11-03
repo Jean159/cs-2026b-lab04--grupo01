@@ -1,0 +1,13 @@
+@startuml
+class Cita
+interface EstadoCita
+class EstadoProgramada
+class EstadoConfirmada
+class EstadoCancelada
+class EstadoAtendida
+Cita --> EstadoCita
+EstadoCita <|.. EstadoProgramada
+EstadoCita <|.. EstadoConfirmada
+EstadoCita <|.. EstadoCancelada
+EstadoCita <|.. EstadoAtendida
+@enduml

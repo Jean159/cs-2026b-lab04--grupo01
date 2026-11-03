@@ -1,0 +1,11 @@
+@startuml
+interface EstrategiaIA
+class IAReglas
+class IAConContexto
+class ManejadorUrgente
+class "ManejadorVacío" as Vacio
+EstrategiaIA <|.. IAReglas
+EstrategiaIA <|.. IAConContexto
+IAConContexto --> EstrategiaIA
+ManejadorUrgente --> Vacio
+@enduml

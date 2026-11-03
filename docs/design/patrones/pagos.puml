@@ -1,0 +1,14 @@
+@startuml
+interface EstrategiaPago
+class PagoTarjeta
+class PagoPayPal
+class PagoEfectivo
+class AdaptadorPasarela
+class FabricaPagos
+EstrategiaPago <|.. PagoTarjeta
+EstrategiaPago <|.. PagoPayPal
+EstrategiaPago <|.. PagoEfectivo
+EstrategiaPago <|.. AdaptadorPasarela
+FabricaPagos ..> EstrategiaPago : crea
+AdaptadorPasarela --> PasarelaExterna
+@enduml

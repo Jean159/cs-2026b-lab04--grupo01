@@ -1,0 +1,13 @@
+@startuml
+interface EstrategiaAsignacion
+class AsignacionDisponibilidad
+class AsignacionCentro
+class AsignacionEspecialidad
+class FabricaAsignaciones
+class AdaptadorWhatsApp
+EstrategiaAsignacion <|.. AsignacionDisponibilidad
+EstrategiaAsignacion <|.. AsignacionCentro
+EstrategiaAsignacion <|.. AsignacionEspecialidad
+FabricaAsignaciones ..> EstrategiaAsignacion : crea
+AdaptadorWhatsApp --> APIWhatsApp
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+class BusEventos
+interface Observador
+class ObservadorLista
+BusEventos o-- Observador
+Observador <|.. ObservadorLista
+@enduml
