@@ -1,0 +1,20 @@
+[importlinter]
+root_package = src
+
+[importlinter:contract:capas]
+name = FF-01 Capas del monolito modular sin dependencias circulares (ADR-001)
+type = layers
+layers =
+    src.citas.servicio
+    src.citas.estados
+    src.citas.pagos | src.citas.resiliencia | src.citas.eventos | src.citas.ia
+    src.citas.externos
+
+[importlinter:contract:puertos]
+name = FF-02 Solo el arranque conoce los adaptadores de servicios externos (ADR-005)
+type = forbidden
+source_modules =
+    src.citas.servicio
+    src.citas.estados
+forbidden_modules =
+    src.citas.externos

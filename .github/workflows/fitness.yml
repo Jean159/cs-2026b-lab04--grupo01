@@ -1,0 +1,26 @@
+name: fitness-functions
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  arquitectura:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias de validación arquitectónica
+        run: |
+          pip install import-linter pytest matplotlib numpy
+      - name: Ejecutar Fitness Functions Estructurales (FF-01 y FF-02)
+        run: |
+          lint-imports
+      - name: Ejecutar Fitness Functions de Calidad (FF-03, FF-04 y FF-05)
+        run: |
+          PYTHONPATH=. pytest -v tests/test_fitness.py tests/test_circuit_breaker.py tests/test_patrones.py
