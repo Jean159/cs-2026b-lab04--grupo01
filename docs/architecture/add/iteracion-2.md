@@ -2,14 +2,14 @@
 
 ## 1. Paso 1: Revisar entradas
 - **Escenario:** El servicio externo de validación de identidad (RENIEC / MINSA) se cae con frecuencia y sufre alta latencia durante las mañanas.
-- **Patrones previos (Lab 07):** Arquitectura de puertos y adaptadores; patrón Decorator implementado sobre pasarelas externas.
+- **Patrones previos (Lab 07):** Arquitectura de puertos y adaptadores; patrón Decorator implementado sobre servicios externos (agendas y LLM).
 
 ## 2. Paso 2: Elegir el objetivo de la iteración
 - **Escenario priorizado:** **QA-02 (H, H)**: *"Durante la jornada matutina de atención (8 horas), si el servicio externo de consulta de DNI sufre timeouts intermitentes (10%) y una caída total prolongada de 30 minutos, se debe garantizar 0 reservas de citas perdidas y reducir las llamadas al proveedor caído en al menos 80%."*
 
 ## 3. Paso 3: Elegir partes del sistema a refinar
 - Adaptador del servicio externo de DNI (`src/citas/resiliencia.py` y `src/citas/externos.py`).
-- Flujo de confirmación de reserva en `src/citas/servicio.py`.
+- Flujo de confirmación de reserva en `src/citas/despues/servicio.py`.
 
 ## 4. Paso 4: Conceptos de diseño evaluados
 1. **Sin tácticas (Llamada síncrona simple):** Falla el servicio externo y la reserva se aborta con error 500. El paciente pierde su cupo.

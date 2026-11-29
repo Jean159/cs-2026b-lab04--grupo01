@@ -1,0 +1,8 @@
+pytest
+radon
+pylint
+jsonschema
+pyyaml
+matplotlib
+numpy
+import-linter
