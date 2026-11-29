@@ -1,0 +1,50 @@
+[
+  {
+    "pensamiento": "Leo ISSUE-02.md para entender los casos de DNI inválido.",
+    "accion": "leer_archivo",
+    "args": {
+      "ruta": "issues/ISSUE-02.md"
+    }
+  },
+  {
+    "pensamiento": "Reproduzco el fallo ejecutando tests/test_issue_02.py.",
+    "accion": "ejecutar_pruebas",
+    "args": {
+      "objetivo": "tests/test_issue_02.py"
+    }
+  },
+  {
+    "pensamiento": "Busco la clase DniValido en el código fuente.",
+    "accion": "buscar",
+    "args": {
+      "patron": "class DniValido"
+    }
+  },
+  {
+    "pensamiento": "Leo src/citas/despues/validaciones.py para revisar la regla actual.",
+    "accion": "leer_archivo",
+    "args": {
+      "ruta": "src/citas/despues/validaciones.py"
+    }
+  },
+  {
+    "pensamiento": "Corrijo DniValido para validar tipo str, 8 dígitos ASCII y evitar dígitos repetidos como 00000000.",
+    "accion": "editar_archivo",
+    "args": {
+      "ruta": "src/citas/despues/validaciones.py",
+      "antes": "class DniValido(Eslabon):\n    def _aplicar(self, cita):\n        if not (cita.dni.isdigit() and len(cita.dni) == 8):\n            raise ValueError(\"DNI inválido\")\n        return cita",
+      "despues": "class DniValido(Eslabon):\n    def _aplicar(self, cita):\n        dni = cita.dni\n        if not (isinstance(dni, str) and dni.isascii() and dni.isdigit() and len(dni) == 8 and len(set(dni)) > 1):\n            raise ValueError(\"DNI inválido\")\n        return cita"
+    }
+  },
+  {
+    "pensamiento": "Vuelvo a correr tests/test_issue_02.py para verificar la corrección.",
+    "accion": "ejecutar_pruebas",
+    "args": {
+      "objetivo": "tests/test_issue_02.py"
+    }
+  },
+  {
+    "pensamiento": "Todas las pruebas de DNI pasan; devuelvo el resumen.",
+    "final": "Issue #02 resuelto en DniValido: se valida tipo str, 8 dígitos ASCII y que no sean todos iguales. Pruebas: 8 passed."
+  }
+]

@@ -210,8 +210,52 @@ python scripts/umbral.py prompts/criterios/resultados.json --version v3 --previa
 | `v0.6-c4` | Hito de entrega Lab 06: modelo C4 |
 | `v0.8-arquitectura` | Entrega del Lab 08: diseño de arquitectura |
 | `v0.9-labs07-09` | Integración de Labs 07 (patrones) y 09 (prompt engineering) |
+| `v1.0-agentes` | Entrega del Lab 10: sistemas agénticos, trazas, ADR-010 y pruebas |
 
 ```bash
 git tag -a v0.9-labs07-09 -m "Integración de Labs 07 y 09"
 git push origin v0.9-labs07-09
 ```
+
+---
+
+## 7. Sistemas agénticos (Lab 10)
+
+En el Laboratorio 10 se diseñó e implementó un sistema agéntico en `agentes/` para diagnosticar, corregir y revisar 3 issues reales/sembrados del módulo de reservas de CitaSalud Arequipa (`issues/ISSUE-01.md` a `ISSUE-03.md`), bajo la regla de oro: **el agente propone; el contrato y la política filtran; el humano aprueba**.
+
+### Máquina de estados del agente
+![Máquina de estados del agente](agentes/diseno/estados.png)
+
+### Trayectoria multiagente (Issue #02 — Planificador + Actor-crítico)
+![Trayectoria del Issue 02](agentes/trazas/issue02_trayectoria.png)
+
+### Resumen de métricas de trazas (E7)
+
+| Escenario | Estrategia | Rondas | Acciones | Rechazos contrato | Bloqueadas política | Contexto final |
+|---|---|---:|---:|---:|---:|---:|
+| Issue #01 (E2) | Agente único ReAct | 1 | 8 | 1 | 0 | 10,403 chars |
+| Issue #02 (E5a) | Agente único ReAct | 1 | 6 | 0 | 0 | 6,846 chars |
+| Issue #02 (E5b) | Planificador + Actor-crítico | 2 | 16 | 0 | 2 | 17,601 chars |
+| Issue #03 (E4) | Agente ReAct + `mapa_repo` + notas | 1 | 8 | 0 | 0 | 11,224 chars |
+
+### Ejecución del sistema agéntico
+
+```bash
+# Pruebas deterministas del contrato, política, sandbox, mapa_repo, notas y aprobación humana
+python -m pytest -q agentes/pruebas_agente
+
+# Pruebas de los 3 issues de CitaSalud Arequipa
+python -m pytest -q tests/test_issue_01.py tests/test_issue_02.py tests/test_issue_03.py
+
+# Reproducir todos los escenarios (E2, E4, E5) y regenerar trazas + diagramas Mermaid
+python agentes/orquestador.py --modo todos
+
+# Activar aprobación humana interactiva (E6)
+python agentes/orquestador.py --modo issue02-multi --aprobar
+
+# Etiqueta de entrega del Lab 10
+git tag -a v1.0-agentes -m "Entrega Lab 10: Sistemas agénticos en CitaSalud Arequipa"
+git push origin v1.0-agentes
+```
+
+Documentación relacionada: `agentes/diseno/lienzo.md`, `agentes/delegacion.md`, `agentes/observacion.md`, `agentes/bitacora-ia.md` y `docs/architecture/adr/010-sistema-agentico.md`.

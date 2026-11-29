@@ -6,3 +6,5 @@ __pycache__/
 plantuml*.jar
 node_modules/
 .DS_Store
+.import_linter_cache/
+agentes/trabajo/

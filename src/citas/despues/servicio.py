@@ -58,6 +58,7 @@ class ServicioCitas:
         self.fabrica_politicas.registrar("PREFERIDO", MedicoPreferido)
         self.validaciones = cadena_de_reserva()
         self.eventos = []
+        self._cupos_reservados = set()
         self.publicador = PublicadorEventos()
         self.publicador.suscribir("cita_confirmada", NotificadorWhatsApp(self.eventos))
         self.publicador.suscribir("cita_confirmada", ProgramadorRecordatorios(self.eventos))
@@ -70,12 +71,14 @@ class ServicioCitas:
         self.validaciones.procesar(cita)
         agenda = self.fabrica_agendas.crear(sede)
         estrategia = self.fabrica_politicas.crear(politica)
-        cupos = agenda.cupos_disponibles(cita.especialidad)
+        cupos = [c for c in agenda.cupos_disponibles(cita.especialidad)
+                 if (sede, c.id) not in self._cupos_reservados]
         if not cupos:
             raise ValueError("No hay cupos disponibles")
         cupo = estrategia.elegir(cupos, cita)
         resultado = agenda.reservar(cupo, cita.dni)
         if resultado.confirmada:
+            self._cupos_reservados.add((sede, cupo.id))
             cita.confirmar(cupo, resultado.codigo)
             self.publicador.publicar("cita_confirmada", {
                 "id": cita.id, "celular": cita.celular, "medico": cupo.medico, "inicio": cupo.inicio})

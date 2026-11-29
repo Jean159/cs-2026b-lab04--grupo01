@@ -1,0 +1,44 @@
+@startuml estados-agente-citasalud
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam state {
+  BackgroundColor #EEF2F8
+  BorderColor #1A3A5C
+  ArrowColor #444444
+}
+title Máquina de estados del agente de CitaSalud Arequipa (agentes/agente/nucleo.py)
+
+[*] --> Decidiendo : objetivo recibido
+Decidiendo : el modelo propone
+Decidiendo : pensamiento + accion/final
+Decidiendo --> ValidandoContrato : decision JSON
+
+ValidandoContrato : verifica protocolo y catalogo
+ValidandoContrato --> Decidiendo : [invalida] / CONTRATO_INVALIDO
+ValidandoContrato --> Finalizado : [es "final"]
+ValidandoContrato --> EvaluandoPolitica : [es "accion"]
+
+EvaluandoPolitica : verifica paso, rol, comandos y rutas
+EvaluandoPolitica --> LimiteAlcanzado : [paso > max_pasos]
+EvaluandoPolitica --> Decidiendo : [denegada] / BLOQUEADO
+EvaluandoPolitica --> EsperandoAprobacion : [editar_archivo y aprobar_edicion activa]
+EvaluandoPolitica --> Ejecutando : [permitida sin aprobacion]
+
+EsperandoAprobacion : revisor humano responde "s" o "n"
+EsperandoAprobacion --> Ejecutando : [humano responde "s"]
+EsperandoAprobacion --> Decidiendo : [humano responde "n"] / BLOQUEADO
+
+Ejecutando : ejecuta herramienta en sandbox
+Ejecutando --> Observando : resultado o excepcion
+Observando : agrega observacion al historial
+Observando --> Decidiendo
+
+Finalizado --> [*] : respuesta final
+LimiteAlcanzado --> [*] : sin respuesta
+
+state EsperandoAprobacion #FFF4E0
+state Finalizado #EAF4EC
+state LimiteAlcanzado #F8D7D0
+@enduml

@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor U as Humano
+    participant AG as Agente ReAct
+    participant C as Contrato/Política
+    participant H as Herramientas
+    U->>AG: objetivo del issue
+    AG->>H: leer_archivo
+    H-->>AG: contenido de ISSUE-01.md
+    AG->>H: ejecutar_pruebas
+    H-->>AG: 2 failed, 0 passed
+    AG->>H: buscar
+    H-->>AG: 2 coincidencia(s)
+    AG->>H: leer_archivo
+    H-->>AG: contenido de servicio.py
+    AG-xC: (contrato_invalido)
+    C--xAG: ERROR DE CONTRATO
+    AG->>H: editar_archivo
+    H-->>AG: OK, archivo modificado
+    AG->>H: editar_archivo
+    H-->>AG: OK, archivo modificado
+    AG->>H: ejecutar_pruebas
+    H-->>AG: 2 passed
+    AG-->>U: Issue #01 resuelto: ServicioCitas ahora regis

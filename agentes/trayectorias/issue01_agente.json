@@ -1,0 +1,66 @@
+[
+  {
+    "pensamiento": "Primero leo ISSUE-01.md para conocer el síntoma, lo esperado y la prueba.",
+    "accion": "leer_archivo",
+    "args": {
+      "ruta": "issues/ISSUE-01.md"
+    }
+  },
+  {
+    "pensamiento": "Ejecuto la prueba del issue 01 para confirmar que falla antes de tocar código.",
+    "accion": "ejecutar_pruebas",
+    "args": {
+      "objetivo": "tests/test_issue_01.py"
+    }
+  },
+  {
+    "pensamiento": "Busco dónde se define solicitar_cita para entender cómo se asignan y reservan los cupos.",
+    "accion": "buscar",
+    "args": {
+      "patron": "def solicitar_cita"
+    }
+  },
+  {
+    "pensamiento": "Leo src/citas/despues/servicio.py para revisar la lógica de reserva de cupos.",
+    "accion": "leer_archivo",
+    "args": {
+      "ruta": "src/citas/despues/servicio.py"
+    }
+  },
+  {
+    "pensamiento": "Necesito registrar los cupos ya reservados por sede y filtrarlos antes de elegir.",
+    "accion": "reemplazar_linea",
+    "args": {
+      "ruta": "src/citas/despues/servicio.py"
+    }
+  },
+  {
+    "pensamiento": "El contrato rechazó 'reemplazar_linea' porque no existe en el catálogo; uso editar_archivo para inicializar self._cupos_reservados en ServicioCitas.__init__.",
+    "accion": "editar_archivo",
+    "args": {
+      "ruta": "src/citas/despues/servicio.py",
+      "antes": "        self.validaciones = cadena_de_reserva()\n        self.eventos = []",
+      "despues": "        self.validaciones = cadena_de_reserva()\n        self.eventos = []\n        self._cupos_reservados = set()"
+    }
+  },
+  {
+    "pensamiento": "Ahora filtro los cupos ya reservados para la sede y registro el cupo al confirmarse la cita.",
+    "accion": "editar_archivo",
+    "args": {
+      "ruta": "src/citas/despues/servicio.py",
+      "antes": "        cupos = agenda.cupos_disponibles(cita.especialidad)\n        if not cupos:\n            raise ValueError(\"No hay cupos disponibles\")\n        cupo = estrategia.elegir(cupos, cita)\n        resultado = agenda.reservar(cupo, cita.dni)\n        if resultado.confirmada:\n            cita.confirmar(cupo, resultado.codigo)",
+      "despues": "        cupos = [c for c in agenda.cupos_disponibles(cita.especialidad)\n                 if (sede, c.id) not in self._cupos_reservados]\n        if not cupos:\n            raise ValueError(\"No hay cupos disponibles\")\n        cupo = estrategia.elegir(cupos, cita)\n        resultado = agenda.reservar(cupo, cita.dni)\n        if resultado.confirmada:\n            self._cupos_reservados.add((sede, cupo.id))\n            cita.confirmar(cupo, resultado.codigo)"
+    }
+  },
+  {
+    "pensamiento": "Ejecuto las pruebas del issue 01 para comprobar que ahora pasan.",
+    "accion": "ejecutar_pruebas",
+    "args": {
+      "objetivo": "tests/test_issue_01.py"
+    }
+  },
+  {
+    "pensamiento": "Las pruebas del issue 01 están en verde y no se modificó ninguna prueba.",
+    "final": "Issue #01 resuelto: ServicioCitas ahora registra los cupos confirmados por sede en _cupos_reservados y los excluye antes de elegir cupo. Pruebas de tests/test_issue_01.py: 2 passed."
+  }
+]

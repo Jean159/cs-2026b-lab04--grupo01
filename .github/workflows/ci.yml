@@ -12,6 +12,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
+      - name: Pruebas del sistema agéntico (Lab 10)
+        run: python -m pytest -q agentes/pruebas_agente
       - name: Complejidad ciclomática (falla si hay métodos C o peores en despues/)
         run: |
           salida="$(radon cc --min C src/citas/despues)"

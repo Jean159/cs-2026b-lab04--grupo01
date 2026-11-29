@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    actor U as Humano
+    participant AG as Agente ReAct
+    participant C as Contrato/Política
+    participant H as Herramientas
+    U->>AG: objetivo del issue
+    AG->>H: leer_archivo
+    H-->>AG: contenido de ISSUE-02.md
+    AG->>H: ejecutar_pruebas
+    H-->>AG: 4 failed, 4 passed
+    AG->>H: buscar
+    H-->>AG: 1 coincidencia(s)
+    AG->>H: leer_archivo
+    H-->>AG: contenido de validaciones.py
+    AG->>H: editar_archivo
+    H-->>AG: OK, archivo modificado
+    AG->>H: ejecutar_pruebas
+    H-->>AG: 8 passed
+    AG-->>U: Issue #02 resuelto en DniValido: se valida ti
