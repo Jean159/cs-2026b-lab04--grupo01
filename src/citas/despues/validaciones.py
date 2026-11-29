@@ -17,7 +17,8 @@ class EstadoSolicitable(Eslabon):
 
 class DniValido(Eslabon):
     def _aplicar(self, cita):
-        if not (cita.dni.isdigit() and len(cita.dni) == 8):
+        dni = cita.dni
+        if not (isinstance(dni, str) and dni.isascii() and dni.isdigit() and len(dni) == 8 and len(set(dni)) > 1):
             raise ValueError("DNI inválido")
         return cita
 

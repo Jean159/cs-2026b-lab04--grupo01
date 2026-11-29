@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor U as Humano
+    participant AG as Agente ReAct
+    participant C as Contrato/Política
+    participant H as Herramientas
+    U->>AG: objetivo del issue
+    AG->>H: leer_archivo
+    H-->>AG: contenido de ISSUE-03.md
+    AG->>H: mapa_repo
+    H-->>AG: mapa AST (10 líneas)
+    AG->>H: anotar
+    H-->>AG: OK, nota guardada
+    AG->>H: ejecutar_pruebas
+    H-->>AG: 1 failed, 0 passed
+    AG->>H: leer_archivo
+    H-->>AG: contenido de eventos.py
+    AG->>H: editar_archivo
+    H-->>AG: OK, archivo modificado
+    AG->>H: ejecutar_pruebas
+    H-->>AG: 1 passed
+    AG->>H: leer_notas
+    H-->>AG: 2 líneas de notas
+    AG-->>U: Issue #03 resuelto: DespachadorRecordatorios

@@ -37,3 +37,17 @@ class ProgramadorRecordatorios(Suscriptor):
     def actualizar(self, evento, datos):
         recordar = datos["inicio"] - self._anticipacion
         self._bandeja.append(f"recordatorio:{datos['id']}:{recordar.isoformat(timespec='minutes')}")
+
+
+class DespachadorRecordatorios:
+    """Envía recordatorios para una lista de citas con cupo asignado."""
+
+    def despachar(self, citas) -> list[str]:
+        enviados = []
+        for cita in citas:
+            if cita.estado == "CONFIRMADA" and cita.cupo is not None:
+                enviados.append(
+                    f"recordatorio_enviado:{cita.celular}:Cita {cita.id} con "
+                    f"{cita.cupo.medico} el {cita.cupo.inicio:%d/%m/%Y %H:%M}"
+                )
+        return enviados
